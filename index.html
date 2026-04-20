@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LAI Tenis de Mesa 2026 — Serie Regular + Playoffs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#00d4ff;--purple:#7c3aed;--dark:#0a0a0f;--dark2:#111118;--dark3:#1a1a24;--border:#ffffff14;--border2:#ffffff22;--text:#e8e8f0;--muted:#8b8ba0;--grad:linear-gradient(135deg,#00d4ff,#7c3aed)}
+body{background:var(--dark);color:var(--text);font-family:Inter,sans-serif}
+.header{background:var(--dark2);border-bottom:1px solid var(--border2);padding:16px 24px;display:flex;gap:14px;align-items:center}
+.logo{width:50px;height:50px;border:1px solid var(--border2);border-radius:8px;overflow:hidden;background:var(--dark3)}
+.logo img{width:100%;height:100%;object-fit:contain}
+.title{font-family:Orbitron,monospace;font-size:16px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.badge{margin-left:auto;font-family:Orbitron,monospace;font-size:10px;border:1px solid var(--border2);padding:4px 10px;border-radius:4px;color:var(--muted)}
+.tabs,.subtabs{display:flex;gap:4px;padding:10px 24px 0;background:var(--dark2);border-bottom:1px solid var(--border)}
+.subtabs{padding:8px 0 0;background:transparent;border-bottom:none;margin-bottom:16px}
+.tab,.subtab{border:none;background:transparent;color:var(--muted);padding:10px 16px;cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid transparent}
+.subtab{padding:7px 14px;border:1px solid var(--border);border-radius:6px;text-transform:none;letter-spacing:0}
+.tab.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+.subtab.active{background:var(--grad);color:#fff;border-color:transparent}
+.body{padding:20px 24px}
+.section,.sub-section{display:none}.section.active,.sub-section.active{display:block}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.metric{border:1px solid var(--border);border-radius:8px;background:var(--dark2);padding:12px}
+.metric .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.metric .v{font-family:Orbitron,monospace;font-size:20px;margin-top:3px}
+.section-title{font-family:Orbitron,monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--border);padding-bottom:8px;margin:12px 0}
+.tbl-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border)}
+th{text-align:left;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.t-right{text-align:right}.name{font-weight:500}
+.row-flex{display:flex;gap:12px;flex-wrap:wrap}
+.col-6{flex:1;min-width:300px}
+.matchup{background:var(--dark2);border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.matchup-header{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.global{font-family:Orbitron,monospace}.global .w{color:var(--cyan)}.global .l{color:var(--muted)}
+.ronda{border-bottom:1px solid var(--border)}.ronda:last-child{border-bottom:none}
+.ronda-header{padding:10px 14px;display:flex;justify-content:space-between;cursor:pointer}
+.ronda-matches{display:none;padding:0 14px 10px}.ronda-matches.open{display:block}
+.match-row{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.match-row:last-child{border-bottom:none}.dnp-row{padding:6px 0;color:var(--muted);font-size:11px;text-align:center}
+.coming{background:var(--dark2);border:1px solid var(--border);border-radius:10px;padding:30px;text-align:center;color:var(--muted)}
+.footer{margin-top:8px;padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;background:var(--dark2);font-size:10px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4e/LAI_logo.png/200px-LAI_logo.png" alt="LAI"></div>
+    <div><div class="title">LAI Tenis de Mesa 2026</div><div class="sub">Serie Regular + Playoffs</div></div>
+    <div class="badge">TTM PR</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchMain('regular',this)">Serie Regular</button>
+    <button class="tab" onclick="switchMain('playoffs',this)">Playoffs</button>
+  </div>
+
+  <div class="body">
+    <div id="main-regular" class="section active">
+      <div class="subtabs">
+        <button class="subtab active" onclick="switchSub('regular','standings',this)">Standings</button>
+        <button class="subtab" onclick="switchSub('regular','jugadores',this)">Estadísticas Jugadores</button>
+      </div>
+
+      <div id="regular-standings" class="sub-section active">
+        <div class="metrics">
+          <div class="metric"><div class="l">Equipos Fem</div><div class="v">6</div></div>
+          <div class="metric"><div class="l">Equipos Mas</div><div class="v">8</div></div>
+          <div class="metric"><div class="l">Partidos Regulares</div><div class="v">43</div></div>
+          <div class="metric"><div class="l">Líderes</div><div class="v" style="font-size:13px">INTER(F) · UAGM(M)</div></div>
+        </div>
+        <div class="row-flex">
+          <div class="col-6">
+            <div class="section-title">Standings Femenino</div>
+            <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Equipo</th><th>Coach</th><th class="t-right">PJ</th><th class="t-right">PG</th><th class="t-right">PP</th><th class="t-right">%Eq</th><th class="t-right">Ind G-P</th><th class="t-right">%Ind</th><th class="t-right">Games G-P</th><th class="t-right">%Games</th></tr></thead><tbody id="tb-st-fem"></tbody></table></div>
+          </div>
+          <div class="col-6">
+            <div class="section-title">Standings Masculino</div>
+            <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Equipo</th><th>Coach</th><th class="t-right">PJ</th><th class="t-right">PG</th><th class="t-right">PP</th><th class="t-right">%Eq</th><th class="t-right">Ind G-P</th><th class="t-right">%Ind</th><th class="t-right">Games G-P</th><th class="t-right">%Games</th></tr></thead><tbody id="tb-st-mas"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="regular-jugadores" class="sub-section">
+        <div class="row-flex">
+          <div class="col-6">
+            <div class="section-title">Estadísticas Jugadoras (Regular)</div>
+            <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Jugadora</th><th>Equipo</th><th class="t-right">PJ</th><th class="t-right">PG</th><th class="t-right">PP</th><th class="t-right">%PG</th><th class="t-right">Sets G</th><th class="t-right">Sets P</th><th class="t-right">%Sets</th></tr></thead><tbody id="tb-jg-fem"></tbody></table></div>
+          </div>
+          <div class="col-6">
+            <div class="section-title">Estadísticas Jugadores (Regular)</div>
+            <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th class="t-right">PJ</th><th class="t-right">PG</th><th class="t-right">PP</th><th class="t-right">%PG</th><th class="t-right">Sets G</th><th class="t-right">Sets P</th><th class="t-right">%Sets</th></tr></thead><tbody id="tb-jg-mas"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="main-playoffs" class="section">
+      <div class="subtabs">
+        <button class="subtab active" onclick="switchSub('playoffs','cuartos',this)">Cuartos</button>
+        <button class="subtab" onclick="switchSub('playoffs','semis',this)">Semis</button>
+        <button class="subtab" onclick="switchSub('playoffs','finales',this)">Finales + Bronce</button>
+      </div>
+
+      <div id="playoffs-cuartos" class="sub-section active">
+        <div class="section-title">Cuartos de Final (Masculino y Femenino)</div>
+        <div id="mas-matchups"></div>
+        <div id="fem-matchups"></div>
+      </div>
+
+      <div id="playoffs-semis" class="sub-section">
+        <div class="coming">
+          <div style="font-size:28px">🏓</div>
+          <div style="margin-top:8px;font-family:Orbitron,monospace">Semifinales — Lunes 20 de abril de 2026</div>
+          <div style="margin-top:6px">Resultados disponibles tras completarse la jornada.</div>
+        </div>
+      </div>
+
+      <div id="playoffs-finales" class="sub-section">
+        <div class="coming">
+          <div style="font-size:28px">🏆</div>
+          <div style="margin-top:8px;font-family:Orbitron,monospace">Finales + Juego por el Bronce — Jueves 23 de abril de 2026</div>
+          <div style="margin-top:6px">Resultados disponibles tras completarse la jornada.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>TTM PR · LAI 2026</span><span>joel@ttmpr.xyz</span></div>
+
+<script>
+const stFem=[
+  {r:1,name:'INTER (F)',coach:'Bocachica, Carlos',pj:5,pg:5,pp:0,pct:100,indg:15,indp:1,indPct:93.75,gg:45,gp:10,gPct:81.82},
+  {r:2,name:'UAGM (F)',coach:'Cox, Julio',pj:5,pg:4,pp:1,pct:80,indg:12,indp:3,indPct:80,gg:40,gp:11,gPct:78.43},
+  {r:3,name:'COLEGIO - Mayaguez (F)',coach:'Ramos, Madeline',pj:5,pg:3,pp:2,pct:60,indg:10,indp:8,indPct:55.56,gg:34,gp:26,gPct:56.67},
+  {r:4,name:'UPR - ARECIBO (F)',coach:'Pietri, Alexis',pj:5,pg:2,pp:3,pct:40,indg:8,indp:9,indPct:47.06,gg:25,gp:31,gPct:44.64},
+  {r:5,name:'UPR - RP (F)',coach:'Fort, Carlos',pj:5,pg:1,pp:4,pct:20,indg:3,indp:12,indPct:20,gg:15,gp:37,gPct:28.85},
+  {r:6,name:'UPR - CAYEY (F)',coach:'Cordero, Luz',pj:5,pg:0,pp:5,pct:0,indg:0,indp:15,indPct:0,gg:1,gp:45,gPct:2.17}
+];
+const stMas=[
+  {r:1,name:'UAGM (M)',coach:'Castro, Joel',pj:7,pg:7,pp:0,pct:100,indg:21,indp:2,indPct:91.30,gg:67,gp:14,gPct:82.72},
+  {r:2,name:'INTER (M)',coach:'Bocachica, Carlos',pj:7,pg:6,pp:1,pct:85.71,indg:19,indp:3,indPct:86.36,gg:59,gp:21,gPct:73.75},
+  {r:3,name:'UPR - Arecibo (M)',coach:'Pietri, Alexis',pj:7,pg:5,pp:2,pct:71.43,indg:16,indp:7,indPct:69.57,gg:56,gp:31,gPct:64.37},
+  {r:4,name:'COLEGIO - Mayaguez (M)',coach:'Ramos, Madeline',pj:7,pg:4,pp:3,pct:57.14,indg:13,indp:10,indPct:56.52,gg:50,gp:37,gPct:57.47},
+  {r:5,name:'UPR - RP (M)',coach:'Fort, Carlos',pj:7,pg:3,pp:4,pct:42.86,indg:10,indp:14,indPct:41.67,gg:41,gp:48,gPct:46.07},
+  {r:6,name:'Pontificia Católica (M)',coach:'Diaz, Bryan',pj:7,pg:2,pp:5,pct:28.57,indg:8,indp:19,indPct:29.63,gg:33,gp:64,gPct:34.02},
+  {r:7,name:'Universidad Politécnica (M)',coach:'Marrero, Jerica',pj:7,pg:1,pp:6,pct:14.29,indg:5,indp:20,indPct:20,gg:22,gp:63,gPct:25.88},
+  {r:8,name:'UPR - Cayey (M)',coach:'Cordero, Luz',pj:7,pg:0,pp:7,pct:0,indg:4,indp:21,indPct:16,gg:16,gp:66,gPct:19.51}
+];
+function calcJg(arr){
+  return arr.map(d=>{
+    const pj=d.pg+d.pp;
+    const pct=pj>0?parseFloat((d.pg/pj*100).toFixed(2)):0;
+    const ts=d.sg+d.sp;
+    const sPct=ts>0?parseFloat((d.sg/ts*100).toFixed(2)):0;
+    return {...d,pj,pct,sPct};
+  });
+}
+const jgFem=calcJg([
+  {r:1,name:'Melendez Lafontaine, Kristal',team:'INTER (F)',pg:6,pp:0,sg:18,sp:2},
+  {r:2,name:'Medina Garcia, Alahia',team:'INTER (F)',pg:5,pp:0,sg:15,sp:2},
+  {r:3,name:'Rodriguez Ortiz, Alondra',team:'UAGM (F)',pg:4,pp:1,sg:13,sp:3},
+  {r:4,name:'Betancourt Diaz, Nathalya',team:'COLEGIO - Mayaguez (F)',pg:4,pp:1,sg:13,sp:3},
+  {r:5,name:'Castro Melendez, Daymar',team:'UAGM (F)',pg:4,pp:1,sg:13,sp:4},
+  {r:6,name:'Fontan Cruz, Yamilia',team:'INTER (F)',pg:4,pp:1,sg:12,sp:6},
+  {r:7,name:'Rivera Rodriguez, Liara',team:'UPR - ARECIBO (F)',pg:4,pp:2,sg:12,sp:8},
+  {r:8,name:'Vazquez Hernandez, Gabriella',team:'UAGM (F)',pg:3,pp:1,sg:11,sp:4},
+  {r:9,name:'Torres Cintron, Idalys',team:'COLEGIO - Mayaguez (F)',pg:3,pp:3,sg:9,sp:9},
+  {r:10,name:'Avila Velez, Gilianie',team:'COLEGIO - Mayaguez (F)',pg:3,pp:4,sg:12,sp:14},
+  {r:11,name:'Vargas, Gabriela',team:'UPR - ARECIBO (F)',pg:2,pp:4,sg:7,sp:14},
+  {r:12,name:'Rivera Arocho, Yahira',team:'UPR - RP (F)',pg:1,pp:4,sg:6,sp:12},
+  {r:13,name:'Simmons Torres, Paulina',team:'UPR - RP (F)',pg:1,pp:4,sg:5,sp:12},
+  {r:14,name:'Nazario Colon, Carla',team:'UPR - ARECIBO (F)',pg:1,pp:2,sg:3,sp:6},
+  {r:15,name:'Rodriguez Mejias, Alondra',team:'UPR - ARECIBO (F)',pg:1,pp:1,sg:3,sp:3},
+  {r:16,name:'Terron Vicens, Reinalisalych',team:'UPR - RP (F)',pg:1,pp:1,sg:3,sp:4},
+  {r:17,name:'Reyes Torres, Alanis',team:'UAGM (F)',pg:1,pp:0,sg:3,sp:0},
+  {r:18,name:'Torres Velazquez, Perla',team:'UPR - CAYEY (F)',pg:0,pp:4,sg:1,sp:12},
+  {r:19,name:'Rivera Ortiz, Valeria',team:'UPR - CAYEY (F)',pg:0,pp:4,sg:0,sp:12},
+  {r:20,name:'Ruiz Gierbolini, Camila',team:'UPR - CAYEY (F)',pg:0,pp:4,sg:0,sp:12},
+  {r:21,name:'Delacruz Vargas, Yamcarys',team:'UPR - RP (F)',pg:0,pp:3,sg:1,sp:9},
+  {r:22,name:'Trinidad Pedraza, Amanda',team:'UPR - CAYEY (F)',pg:0,pp:3,sg:0,sp:9},
+]);
+const jgMas=calcJg([
+  {r:1,name:'Torres Rivera, Jabdiel',team:'UAGM (M)',pg:6,pp:0,sg:18,sp:6},
+  {r:2,name:'Santiago Godreau, Ayram',team:'Pontificia Católica (M)',pg:5,pp:5,sg:20,sp:17},
+  {r:3,name:'Birriel Rivera, Oscar',team:'INTER (M)',pg:5,pp:1,sg:17,sp:8},
+  {r:4,name:'Gomez Carbajal, Juan J',team:'UAGM (M)',pg:5,pp:0,sg:15,sp:0},
+  {r:5,name:'Torres Torres, Axel',team:'COLEGIO - Mayaguez (M)',pg:4,pp:3,sg:13,sp:13},
+  {r:6,name:'Mendez Vargas, Jose',team:'UPR - RP (M)',pg:4,pp:2,sg:14,sp:7},
+  {r:7,name:'Darley Mejia, Eduardo',team:'UPR - Arecibo (M)',pg:4,pp:2,sg:15,sp:10},
+  {r:8,name:'Castellano Diaz, Yamil',team:'UPR - Arecibo (M)',pg:4,pp:2,sg:13,sp:10},
+  {r:9,name:'Nieves Burgos, Jose',team:'UAGM (M)',pg:4,pp:1,sg:14,sp:4},
+  {r:10,name:'Figueroa Ortiz, Pablo',team:'INTER (M)',pg:4,pp:1,sg:12,sp:6},
+  {r:11,name:'Montijo Rivera, Jerall',team:'INTER (M)',pg:4,pp:0,sg:12,sp:0},
+  {r:12,name:'Perez Velez, Gabriel',team:'UAGM (M)',pg:4,pp:0,sg:12,sp:0},
+  {r:13,name:'Rivera Perez, Adrian',team:'INTER (M)',pg:4,pp:0,sg:12,sp:2},
+  {r:14,name:'Aviles Perez, Chrisnomar',team:'UPR - Arecibo (M)',pg:4,pp:0,sg:12,sp:2},
+  {r:15,name:'Lopez Carbo, Abel',team:'Universidad Politécnica (M)',pg:3,pp:6,sg:12,sp:19},
+  {r:16,name:'Silva Velez, Sergio',team:'UPR - RP (M)',pg:3,pp:4,sg:11,sp:14},
+  {r:17,name:'Malave, Luis',team:'Pontificia Católica (M)',pg:3,pp:4,sg:10,sp:17},
+  {r:18,name:'Centeno Flores, Giovanni',team:'COLEGIO - Mayaguez (M)',pg:3,pp:3,sg:11,sp:12},
+  {r:19,name:'Ruperto Colon, Dylan',team:'UPR - Arecibo (M)',pg:3,pp:0,sg:9,sp:0},
+  {r:20,name:'Roque Morales, Ryan',team:'UPR - Cayey (M)',pg:2,pp:6,sg:9,sp:18},
+  {r:21,name:'Davila Santiago, Eliam',team:'COLEGIO - Mayaguez (M)',pg:2,pp:4,sg:14,sp:12},
+  {r:22,name:'Mejias Puente, Francisco',team:'Universidad Politécnica (M)',pg:2,pp:4,sg:6,sp:14},
+  {r:23,name:'Delgado Almonte, Luis',team:'UPR - RP (M)',pg:2,pp:2,sg:10,sp:7},
+  {r:24,name:'Lopez Velez, Yadier',team:'UAGM (M)',pg:2,pp:1,sg:8,sp:4},
+  {r:25,name:'Mena Sigler, Brian',team:'INTER (M)',pg:2,pp:1,sg:6,sp:5},
+  {r:26,name:'Maldonado Velez, Sebastian',team:'COLEGIO - Mayaguez (M)',pg:2,pp:0,sg:6,sp:0},
+  {r:27,name:'Rivera Gonzalez, Andrew',team:'COLEGIO - Mayaguez (M)',pg:2,pp:0,sg:6,sp:0},
+  {r:28,name:'Fraticelli Ayala, Diego',team:'UPR - Cayey (M)',pg:1,pp:7,sg:4,sp:23},
+  {r:29,name:'Flores Guzman, Joseandres',team:'UPR - Cayey (M)',pg:1,pp:5,sg:3,sp:16},
+  {r:30,name:'Sanchez Cardona, Eduardo',team:'UPR - RP (M)',pg:1,pp:4,sg:6,sp:14},
+  {r:31,name:'Villanueva Velez, Jadriel',team:'UPR - Arecibo (M)',pg:1,pp:3,sg:7,sp:9},
+  {r:32,name:'Bermudez Torres, Hector',team:'Universidad Politécnica (M)',pg:0,pp:9,sg:4,sp:27},
+  {r:33,name:'Rosario Ocasio, Johan',team:'Pontificia Católica (M)',pg:0,pp:5,sg:2,sp:15},
+  {r:34,name:'Cintron Rodriguez, Angel',team:'Pontificia Católica (M)',pg:0,pp:5,sg:1,sp:15},
+  {r:35,name:'Lopez Correa, James',team:'UPR - Cayey (M)',pg:0,pp:3,sg:0,sp:9},
+  {r:36,name:'Gimenez Tollinchi, Diego',team:'UPR - RP (M)',pg:0,pp:2,sg:0,sp:6},
+  {r:37,name:'Torres Marrero, Sebastian',team:'Universidad Politécnica (M)',pg:0,pp:1,sg:0,sp:3},
+]);
+
+const masMatchups=[
+  {home:'UAGM (M)',away:'UPR - Cayey (M)',globalW:2,globalL:0,rondas:[
+    {n:1,homeScore:3,awayScore:0,matches:[
+      {hp:'Nieves Burgos, Jose',ap:'Roque Morales, Ryan',hs:3,as:0},
+      {hp:'Lopez Velez, Yadier',ap:'Fraticelli Ayala, Diego',hs:3,as:0},
+      {hp:'Gomez Carbajal, Juan J',ap:'Flores Guzman, Joseandres',hs:3,as:0},
+      {hp:'Nieves Burgos, Jose',ap:'Fraticelli Ayala, Diego',dnp:true},
+      {hp:'Lopez Velez, Yadier',ap:'Roque Morales, Ryan',dnp:true}
+    ]},
+    {n:2,homeScore:3,awayScore:0,matches:[
+      {hp:'Nieves Burgos, Jose',ap:'Flores Guzman, Joseandres',hs:3,as:0},
+      {hp:'Perez Velez, Gabriel',ap:'Fraticelli Ayala, Diego',hs:3,as:0},
+      {hp:'Gomez Carbajal, Juan J',ap:'Lopez Correa, James',hs:3,as:0},
+      {hp:'Nieves Burgos, Jose',ap:'Fraticelli Ayala, Diego',dnp:true},
+      {hp:'Perez Velez, Gabriel',ap:'Flores Guzman, Joseandres',dnp:true}
+    ]},
+    {n:3,dnp:true}
+  ]},
+  {home:'INTER (M)',away:'Universidad Politécnica (M)',globalW:2,globalL:0,rondas:[
+    {n:1,homeScore:3,awayScore:0,matches:[
+      {hp:'Rivera Perez, Adrian',ap:'Bermudez Torres, Hector',hs:3,as:0},
+      {hp:'Montijo Rivera, Jerall',ap:'Lopez Carbo, Abel',hs:3,as:0},
+      {hp:'Figueroa Ortiz, Pablo',ap:'Mejias Puente, Francisco',hs:3,as:0},
+      {hp:'Montijo Rivera, Jerall',ap:'Bermudez Torres, Hector',dnp:true},
+      {hp:'Rivera Perez, Adrian',ap:'Lopez Carbo, Abel',dnp:true}
+    ]},
+    {n:2,homeScore:3,awayScore:0,matches:[
+      {hp:'Mena Sigler, Brian',ap:'Lopez Carbo, Abel',hs:3,as:0},
+      {hp:'Montijo Rivera, Jerall',ap:'Torres Marrero, Sebastian',hs:3,as:0},
+      {hp:'Rivera Perez, Adrian',ap:'Bermudez Torres, Hector',hs:3,as:0},
+      {hp:'Montijo Rivera, Jerall',ap:'Lopez Carbo, Abel',dnp:true},
+      {hp:'Mena Sigler, Brian',ap:'Torres Marrero, Sebastian',dnp:true}
+    ]},
+    {n:3,dnp:true}
+  ]},
+  {home:'UPR - Arecibo (M)',away:'Pontificia Católica (M)',globalW:2,globalL:0,rondas:[
+    {n:1,homeScore:3,awayScore:2,matches:[
+      {hp:'Castellano Diaz, Yamil',ap:'Rosario Ocasio, Johan',hs:3,as:0},
+      {hp:'Aviles Perez, Chrisnomar',ap:'Santiago Godreau, Ayram',hs:2,as:3},
+      {hp:'Villanueva Velez, Jadriel',ap:'Malave, Luis',hs:3,as:0},
+      {hp:'Castellano Diaz, Yamil',ap:'Santiago Godreau, Ayram',hs:2,as:3},
+      {hp:'Aviles Perez, Chrisnomar',ap:'Rosario Ocasio, Johan',hs:3,as:0}
+    ]},
+    {n:2,homeScore:3,awayScore:0,matches:[
+      {hp:'Darley Mejia, Eduardo',ap:'Malave, Luis',hs:3,as:0},
+      {hp:'Castellano Diaz, Yamil',ap:'Santiago Godreau, Ayram',hs:3,as:0},
+      {hp:'Ruperto Colon, Dylan',ap:'Rosario Ocasio, Johan',hs:3,as:0},
+      {hp:'Darley Mejia, Eduardo',ap:'Santiago Godreau, Ayram',dnp:true},
+      {hp:'Castellano Diaz, Yamil',ap:'Malave, Luis',dnp:true}
+    ]},
+    {n:3,dnp:true}
+  ]},
+  {home:'COLEGIO - Mayaguez (M)',away:'UPR - RP (M)',globalW:2,globalL:0,rondas:[
+    {n:1,homeScore:3,awayScore:0,matches:[
+      {hp:'Torres Torres, Axel',ap:'Sanchez Cardona, Eduardo',hs:3,as:0},
+      {hp:'Davila Santiago, Eliam',ap:'Mendez Vargas, Jose',hs:3,as:1},
+      {hp:'Centeno Flores, Giovanni',ap:'Delgado Almonte, Luis',hs:3,as:0},
+      {hp:'Torres Torres, Axel',ap:'Mendez Vargas, Jose',dnp:true},
+      {hp:'Davila Santiago, Eliam',ap:'Sanchez Cardona, Eduardo',dnp:true}
+    ]},
+    {n:2,homeScore:3,awayScore:2,matches:[
+      {hp:'Torres Torres, Axel',ap:'Mendez Vargas, Jose',hs:3,as:1},
+      {hp:'Davila Santiago, Eliam',ap:'Sanchez Cardona, Eduardo',hs:3,as:1},
+      {hp:'Centeno Flores, Giovanni',ap:'Delgado Almonte, Luis',hs:1,as:3},
+      {hp:'Torres Torres, Axel',ap:'Sanchez Cardona, Eduardo',hs:1,as:3},
+      {hp:'Davila Santiago, Eliam',ap:'Mendez Vargas, Jose',hs:3,as:0}
+    ]},
+    {n:3,dnp:true}
+  ]}
+];
+
+const femMatchups=[
+  {home:'COLEGIO - Mayaguez (F)',away:'UPR - CAYEY (F)',globalW:2,globalL:0,rondas:[
+    {n:1,homeScore:3,awayScore:0,matches:[
+      {hp:'Avila Velez, Gilianie',ap:'Trinidad Pedraza, Amanda',hs:3,as:0},
+      {hp:'Torres Cintron, Idalys',ap:'Torres Velazquez, Perla',hs:3,as:0},
+      {hp:'Betancourt Diaz, Nathalya',ap:'Ruiz Gierbolini, Camila',hs:3,as:0},
+      {hp:'Avila Velez, Gilianie',ap:'Torres Velazquez, Perla',dnp:true},
+      {hp:'Torres Cintron, Idalys',ap:'Trinidad Pedraza, Amanda',dnp:true}
+    ]},
+    {n:2,homeScore:3,awayScore:0,matches:[
+      {hp:'Avila Velez, Gilianie',ap:'Ruiz Gierbolini, Camila',hs:3,as:0},
+      {hp:'Torres Cintron, Idalys',ap:'Rivera Ortiz, Valeria',hs:3,as:0},
+      {hp:'Betancourt Diaz, Nathalya',ap:'Torres Velazquez, Perla',hs:3,as:0},
+      {hp:'Avila Velez, Gilianie',ap:'Rivera Ortiz, Valeria',dnp:true},
+      {hp:'Torres Cintron, Idalys',ap:'Ruiz Gierbolini, Camila',dnp:true}
+    ]},
+    {n:3,dnp:true}
+  ]},
+  {home:'UPR - ARECIBO (F)',away:'UPR - RP (F)',globalW:2,globalL:0,rondas:[
+    {n:1,homeScore:3,awayScore:2,matches:[
+      {hp:'Rivera Rodriguez, Liara',ap:'Simmons Torres, Paulina',hs:2,as:3},
+      {hp:'Vargas, Gabriela',ap:'Rivera Arocho, Yahira',hs:1,as:3},
+      {hp:'Rodriguez Mejias, Alondra',ap:'Terron Vicens, Reinalisalych',hs:3,as:1},
+      {hp:'Rivera Rodriguez, Liara',ap:'Rivera Arocho, Yahira',hs:3,as:0},
+      {hp:'Vargas, Gabriela',ap:'Simmons Torres, Paulina',hs:3,as:1}
+    ]},
+    {n:2,homeScore:3,awayScore:1,matches:[
+      {hp:'Rivera Rodriguez, Liara',ap:'Simmons Torres, Paulina',hs:3,as:1},
+      {hp:'Vargas, Gabriela',ap:'Delacruz Vargas, Yamcarys',hs:3,as:0},
+      {hp:'Rodriguez Mejias, Alondra',ap:'Rivera Arocho, Yahira',hs:0,as:3},
+      {hp:'Rivera Rodriguez, Liara',ap:'Delacruz Vargas, Yamcarys',hs:3,as:0},
+      {hp:'Vargas, Gabriela',ap:'Simmons Torres, Paulina',dnp:true}
+    ]},
+    {n:3,dnp:true}
+  ]}
+];
+
+function buildSimpleRows(id,arr,fn){document.getElementById(id).innerHTML=arr.map(fn).join('');}
+buildSimpleRows('tb-st-fem',stFem,d=>`<tr><td>${d.r}</td><td class="name">${d.name}</td><td>${d.coach}</td><td class="t-right">${d.pj}</td><td class="t-right">${d.pg}</td><td class="t-right">${d.pp}</td><td class="t-right">${d.pct.toFixed(2)}%</td><td class="t-right">${d.indg}-${d.indp}</td><td class="t-right">${d.indPct.toFixed(2)}%</td><td class="t-right">${d.gg}-${d.gp}</td><td class="t-right">${d.gPct.toFixed(2)}%</td></tr>`);
+buildSimpleRows('tb-st-mas',stMas,d=>`<tr><td>${d.r}</td><td class="name">${d.name}</td><td>${d.coach}</td><td class="t-right">${d.pj}</td><td class="t-right">${d.pg}</td><td class="t-right">${d.pp}</td><td class="t-right">${d.pct.toFixed(2)}%</td><td class="t-right">${d.indg}-${d.indp}</td><td class="t-right">${d.indPct.toFixed(2)}%</td><td class="t-right">${d.gg}-${d.gp}</td><td class="t-right">${d.gPct.toFixed(2)}%</td></tr>`);
+buildSimpleRows('tb-jg-fem',jgFem,d=>`<tr><td>${d.r}</td><td class="name">${d.name}</td><td>${d.team}</td><td class="t-right">${d.pj}</td><td class="t-right">${d.pg}</td><td class="t-right">${d.pp}</td><td class="t-right">${d.pct.toFixed(2)}%</td><td class="t-right">${d.sg}</td><td class="t-right">${d.sp}</td><td class="t-right">${d.sPct.toFixed(2)}%</td></tr>`);
+buildSimpleRows('tb-jg-mas',jgMas,d=>`<tr><td>${d.r}</td><td class="name">${d.name}</td><td>${d.team}</td><td class="t-right">${d.pj}</td><td class="t-right">${d.pg}</td><td class="t-right">${d.pp}</td><td class="t-right">${d.pct.toFixed(2)}%</td><td class="t-right">${d.sg}</td><td class="t-right">${d.sp}</td><td class="t-right">${d.sPct.toFixed(2)}%</td></tr>`);
+
+function buildMatchups(containerId,matchups){
+  document.getElementById(containerId).innerHTML=matchups.map((m,mi)=>{
+    const rondas=m.rondas.map((r,ri)=>{
+      const id=`r-${containerId}-${mi}-${ri}`;
+      if(r.dnp) return `<div class="ronda"><div class="ronda-header"><span>Ronda ${r.n}</span><span style="color:var(--muted)">No se jugó</span></div></div>`;
+      const rows=r.matches.map(x=>`<div class="match-row"><span>${x.hp}</span><span>${x.hs}</span><span style="color:var(--muted)">-</span><span>${x.as}</span><span style="text-align:right">${x.ap}</span></div>`).join('');
+      return `<div class="ronda"><div class="ronda-header" onclick="toggleRonda('${id}')"><span>Ronda ${r.n}</span><span>${r.homeScore}-${r.awayScore}</span></div><div id="${id}" class="ronda-matches">${rows}</div></div>`;
+    }).join('');
+    return `<div class="matchup"><div class="matchup-header"><span>Serie ${mi+1}: ${m.home} vs ${m.away}</span><span class="global"><span class="w">${m.globalW}</span> - <span class="l">${m.globalL}</span></span></div>${rondas}</div>`;
+  }).join('');
+}
+buildMatchups('mas-matchups',masMatchups);
+buildMatchups('fem-matchups',femMatchups);
+
+function toggleRonda(id){document.getElementById(id).classList.toggle('open');}
+function switchMain(name,btn){document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.body>.section').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('main-'+name).classList.add('active');}
+function switchSub(group,name,btn){btn.parentElement.querySelectorAll('.subtab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll(`#main-${group} .sub-section`).forEach(x=>x.classList.remove('active'));document.getElementById(`${group}-${name}`).classList.add('active');}
+</script>
+</body>
+</html>
